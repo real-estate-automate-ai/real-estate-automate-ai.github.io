@@ -61,7 +61,7 @@
 <h2>4. Forward only lead emails from Gmail</h2>
 <ol>
 <li>In Gmail, open <strong>Settings › See all settings › Forwarding and POP/IMAP › Add a forwarding address</strong>, and paste the mailhook address.</li>
-<li>Gmail sends a confirmation email to the mailhook. In Make, click <strong>Run once</strong>, then open the mailhook's output and look under <strong>Text</strong> for the confirmation code.</li>
+<li>Gmail sends a confirmation email to the mailhook, not to your inbox. Before you add the address in step 1, right-click the mailhook in Make and choose <strong>Run this module only</strong>, so it listens without needing the other modules connected. Then click the bubble above the mailhook, open its output, copy the confirmation code under <strong>Text</strong>, paste it into Gmail and click <strong>Verify</strong>.</li>
 <li>Back in <strong>Forwarding and POP/IMAP</strong>, leave it set to <strong>Disable forwarding</strong>. The mailhook stays confirmed, and the filter below does the forwarding. "Forward a copy of incoming mail" would send <em>everything</em> to Make, including your own alerts.</li>
 <li>In <strong>Filters and Blocked Addresses</strong>, create a filter:</li>
 <li><strong>From:</strong> the sender addresses your lead notifications come from. Copy them from real lead emails.</li>
