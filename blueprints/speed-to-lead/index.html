@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Speed-to-Lead: free Make template for real estate agents</title>
+  <meta name="description" content="New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (or GoHighLevel), and emails you a call-now alert.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap"><a class="brand" href="../../">Real Estate <span>Automation</span></a></div></header>
+
+  <main class="wrap">
+    <article>
+      <div class="kicker">Make template</div>
+      <h1>AI Speed-to-Lead</h1>
+      <p class="lede">New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (or GoHighLevel), and emails you a call-now alert.</p>
+
+      <a class="button" href="speed-to-lead.make.json" download>Download the blueprint (.json)</a>
+      
+
+      <div class="note"><strong>Compliance built in:</strong> Email only: it never texts or calls anyone automatically (TCPA), and the AI is instructed never to comment on who a neighborhood suits or on protected characteristics (Fair Housing Act).</div>
+
+      <h2>Tools used</h2>
+      <ul class="tools"><li><a href="https://www.make.com/en/register?pc=twowaystreet" rel="sponsored noopener">Make.com</a></li><li><a href="https://www.gohighlevel.com" rel="noopener">GoHighLevel</a></li></ul>
+
+      <h2>What you need</h2>
+<ul>
+<li>A <strong>Make</strong> account. The free plan works for testing; it includes up to 1,000 credits a month and 2 active scenarios.</li>
+<li>An <strong>Anthropic API key</strong> for Claude (from console.anthropic.com). One lead costs well under a tenth of a cent with Claude Haiku.</li>
+<li>The <strong>Gmail</strong> account you use with clients.</li>
+<li>A <strong>Google Sheet</strong> named anything you like, with a tab called <code>Leads</code> and this header row:
+  <code>Date | Name | Email | Phone | Source | Property | Summary | Lead?</code></li>
+<li>About 20 minutes.</li>
+</ul>
+<h2>1. Import the blueprint</h2>
+<ol>
+<li>In Make, open <strong>Scenarios</strong>, then <strong>Create a new scenario</strong>.</li>
+<li>Click the <strong>⋯</strong> menu at the bottom of the editor, then <strong>Import Blueprint</strong>, and choose the <code>.json</code> file you downloaded.</li>
+<li>You'll see these modules:</li>
+<li><strong>New lead email</strong> (a mailhook)</li>
+<li><strong>AI reads the lead</strong> (Anthropic Claude › Create a Prompt), behind a filter called <strong>Not our own email</strong></li>
+<li><strong>Parse the answer</strong> (Parse JSON)</li>
+<li>a router with three routes: <strong>Reply to lead</strong>, <strong>Log the lead</strong> and <strong>Alert you</strong>.</li>
+</ol>
+<h2>2. Connect your accounts</h2>
+<ul>
+<li><strong>Custom mailhook:</strong> click it, then <strong>Add</strong>, name it "New leads", and <strong>Save</strong>. Copy the email address it shows.</li>
+<li><strong>Anthropic Claude:</strong> add a connection with your API key. Check that the model is a <strong>Claude Haiku</strong> model, and that <strong>Messages › Message 1 › Input Type</strong> is <strong>Single string</strong>.</li>
+<li><strong>Gmail (both modules):</strong> connect the Gmail account you use with clients.</li>
+<li><strong>Google Sheets:</strong> connect your Google account, pick your sheet and the <code>Leads</code> tab.</li>
+</ul>
+<h2>3. Personalise the prompt</h2>
+<p>Open the Claude module and edit the instructions (the system prompt):
+- Replace <code>[YOUR NAME]</code> and <code>[BROKERAGE]</code>.
+- Replace the two <code>[PASTE A REPLY YOU WROTE]</code> lines with two short replies you've actually sent to leads. This is what makes it sound like you.
+- To turn off the "sent by my assistant" note, change <code>Assistant sign-off: ON</code> to <code>OFF</code>.
+- In the <strong>Alert you</strong> module (the third route), replace <code>YOUR_EMAIL@example.com</code> with the address where you want alerts.
+- In the <strong>Not our own email</strong> filter (between the mailhook and Claude), replace <code>YOUR_EMAIL@example.com</code> with your own Gmail address. This filter stops your own alerts and Gmail's "delivery failed" notices from being read as new leads.
+- Leave the prompt's <code>email:</code> and <code>lead_source:</code> lines as they are. They make Claude copy the lead's address exactly and log the lead source by name, never as an email address.</p>
+<h2>4. Forward only lead emails from Gmail</h2>
+<ol>
+<li>In Gmail, open <strong>Settings › See all settings › Forwarding and POP/IMAP › Add a forwarding address</strong>, and paste the mailhook address.</li>
+<li>Gmail sends a confirmation email to the mailhook. In Make, click <strong>Run once</strong>, then open the mailhook's output and look under <strong>Text</strong> for the confirmation code.</li>
+<li>Back in <strong>Forwarding and POP/IMAP</strong>, leave it set to <strong>Disable forwarding</strong>. The mailhook stays confirmed, and the filter below does the forwarding. "Forward a copy of incoming mail" would send <em>everything</em> to Make, including your own alerts.</li>
+<li>In <strong>Filters and Blocked Addresses</strong>, create a filter:</li>
+<li><strong>From:</strong> the sender addresses your lead notifications come from. Copy them from real lead emails.</li>
+<li>Tick <strong>Forward it to:</strong> your mailhook.</li>
+<li>Tick <strong>Never send it to Spam</strong>. Gmail doesn't forward emails it puts in Spam, so a lead marked as spam would never get a reply.</li>
+<li><strong>Never put your own email address in this filter.</strong> Your alert emails would loop back into the scenario.</li>
+</ol>
+<h2>5. Test with a fake lead</h2>
+<ol>
+<li>Click <strong>Run once</strong> in Make.</li>
+<li>Send a test lead from an address your filter matches, using your own details, never a real client's. Example body:<blockquote>
+<p>New inquiry: Dana Test, dana.test@yourdomain.com, 555-0142. "Is 12 Oak Lane still available? Could we see it Saturday?"</p>
+</blockquote>
+</li>
+<li>Check three things:</li>
+<li>the reply arrived</li>
+<li>a row was added to <code>Leads</code></li>
+<li>your alert email came through.</li>
+<li>Send a newsletter-style email through the filter too. It should log a row marked "no - not a lead" and send no reply and no alert.</li>
+<li>When everything works, switch the scenario <strong>ON</strong>. The mailhook is an instant trigger, so it runs as each lead arrives.</li>
+</ol>
+<h2>Common errors</h2>
+<ul>
+<li><strong>Parse JSON says "Missing value of required parameter 'json'" or "Source is not valid JSON"</strong>:</li>
+<li>Parse JSON's <strong>JSON string</strong> must be mapped to Claude's answer: <code>2. jsonResponse</code>. If your Make version names it differently, open the Claude module's output after a test run and pick the field that holds Claude's text.</li>
+<li>Also make sure the prompt still says "Return ONLY a JSON object".</li>
+<li><strong>Claude says "Invalid collection in parameter 'content'"</strong>: open <strong>Messages › Message 1</strong> and set <strong>Input Type</strong> to <strong>Single string</strong>, then re-map Subject, Sender: Email address and Text from the mailhook.</li>
+<li><strong>A module shows as unknown or "module not found" after import:</strong> Make updates its apps over time. Delete that module, add the current version of the same app (for example <strong>Gmail › Send an email</strong>), and map the same fields:</li>
+<li><strong>Reply to lead:</strong> To <code>3. email</code>, Subject <code>3. reply_subject</code>, Content <code>3. reply_body</code>, Body type HTML. Filter "Real lead with an email": <code>3. is_lead</code> Equal to <code>true</code> AND <code>3. email</code> Exists.</li>
+<li><strong>Alert you:</strong> To your address, Subject <code>New Lead: 3. first_name 3. last_name - 3. property</code>, and one line each for phone, email, source, property, summary and note, each ending in <code>&lt;br&gt;</code>. Filter "Only real leads": <code>3. is_lead</code> Equal to <code>true</code>.</li>
+<li>Type nothing extra next to a mapped field (a stray <code>3.</code> typed before a pill shows up in your emails).</li>
+<li><strong>Nothing happens when a lead arrives:</strong></li>
+<li>Check the Gmail filter's sender address and that forwarding was confirmed.</li>
+<li>Check that the scenario is switched <strong>ON</strong>.</li>
+<li>Look in Gmail's <strong>Spam</strong>. A lead in Spam isn't forwarded: click <strong>Report not spam</strong>, and tick <strong>Never send it to Spam</strong> in your filter.</li>
+<li><strong>Many repeated rows, replies or "Address not found" emails (a forwarding loop):</strong></li>
+<li>Switch the scenario <strong>OFF</strong> straight away.</li>
+<li>In Make, open the mailhook's queue (<strong>Webhooks</strong> in the left menu) and delete the queued emails, or they'll run when you switch it back on.</li>
+<li>In Gmail, set <strong>Forwarding and POP/IMAP</strong> to <strong>Disable forwarding</strong>; only your filter should forward.</li>
+<li>Check the <strong>Not our own email</strong> filter has your own address in it.</li>
+<li><strong>A reply went to the wrong or a shortened address:</strong> check the prompt still has its <code>email:</code> line ("copy the lead's email address exactly..."), and compare the address in the mailhook's <strong>Text</strong> with module 3's <code>email</code> in <strong>History</strong>.</li>
+<li><strong>No reply sent but the alert arrived:</strong> the lead email had no email address Claude could find. Some portals hide the lead's address, so reply through the portal or call.</li>
+</ul>
+<h2>Compliance</h2>
+<ul>
+<li>This automation sends <strong>email only</strong>. It never texts or calls anyone automatically. Automated marketing texts need prior express written consent under the TCPA, and recipients can opt out at any time, so keep texting in a CRM where consent and opt-outs are recorded.</li>
+<li>The prompt stops the AI from commenting on who a neighborhood "suits" or on any protected characteristic. The Fair Housing Act covers written statements, including automated emails.</li>
+<li>Read your first replies for a week and adjust the prompt if anything sounds off.</li>
+<li><em>General education, not legal advice. Check with your broker or a qualified attorney for the rules in your state.</em></li>
+</ul>
+<h2>Using GoHighLevel instead of Google Sheets</h2>
+<p>Replace the <strong>Google Sheets › Add a row</strong> module with <strong>HighLevel LeadConnector › Create a Contact</strong>, and map the same fields: name, email, phone, source.</p>
+
+      <p class="note"><strong>General education, not legal advice.</strong> Rules on texting, calling, data and fair housing vary by state and change over time. Check with your broker or a qualified attorney before you put any automation in front of real clients.</p>
+    </article>
+  </main>
+
+  <footer class="site"><div class="wrap"><p><strong>Disclosure:</strong> some tool links are affiliate links. If you sign up through them I may earn a commission at no extra cost to you. I only link tools the templates actually use.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>No analytics, no cookies, no sign-up forms.</p></div></footer>
+</body>
+</html>
