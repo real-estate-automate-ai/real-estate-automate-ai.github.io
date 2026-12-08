@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sphere Check-In Drafts: free n8n template for real estate agents</title>
+  <meta name="description" content="Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site"><div class="wrap"><a class="brand" href="../../">Real Estate <span>Automation</span></a></div></header>
+
+  <main class="wrap">
+    <article>
+      <div class="kicker">n8n template</div>
+      <h1>Sphere Check-In Drafts</h1>
+      <p class="lede">Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.</p>
+
+      <div class="quickstart"><a class="button" href="https://docs.google.com/spreadsheets/d/14zqzbiDOuBFvuAzZJtcWkUxi6PGu3bxw-SSYlGOgLtw/copy" rel="noopener">Copy the Google Sheet</a><button class="button" type="button" data-copy="sphere-check-in.n8n.json">Copy the workflow</button><p class="copy-status" role="status" aria-live="polite"></p></div>
+      <a class="button secondary" href="sphere-check-in.n8n.json" download>Download the blueprint (.json)</a>
+      
+
+      <div class="note"><strong>Compliance built in:</strong> Drafts only: nothing is sent automatically. Clients marked opt_out are skipped, each client gets at most one draft a month, and the AI is instructed never to comment on who a neighborhood suits or on protected characteristics (Fair Housing Act).</div>
+
+      <h2>Tools used</h2>
+      <ul class="tools"><li><a href="https://n8n.io" rel="noopener">n8n</a></li></ul>
+
+      <h2>Before you start</h2>
+<p>You need three things. Setup takes about 15 minutes.
+- <strong>n8n:</strong> we recommend <strong>n8n Cloud</strong> (it has a free trial). Connecting Google there is one "Sign in with Google" button. If you run n8n yourself, it works the same, but connecting Google takes extra setup.
+- <strong>A Claude API key</strong> from <a href="https://console.anthropic.com">console.anthropic.com</a>: sign in, add a few dollars of credit under <strong>Billing</strong>, then open <strong>API keys</strong> and click <strong>Create key</strong>. Give it a name, and copy the key for step 3.
+- <strong>The Gmail account you use with clients.</strong></p>
+<p>What it does: on the 1st of every month at 8:00, it finds past clients whose home anniversary is this month. Claude writes each one a short personal note, and the workflow saves it in Gmail as a <strong>draft</strong>. It never sends anything: you read each draft, edit it if you like, and click Send.</p>
+<h2>1. Copy the Google Sheet</h2>
+<p>Click <strong>Copy the Google Sheet</strong> at the top of this page, then <strong>Make a copy</strong>. Use the same Google account you'll connect to n8n.</p>
+<p>Your copy has two tabs:
+- <strong>Past clients:</strong> one row per client. It starts with a sample row ("Sam Sample") whose date is always this month, so your first test makes one draft. Delete that row once you add real clients.
+  - <strong>closing_date:</strong> the day they got the keys, like <code>2021-06-15</code>. Its month decides when their note is written.
+  - <strong>personal_note:</strong> optional. One short line, like "loved the back garden". Leave out health, family, religion or anything sensitive.
+  - <strong>opt_out:</strong> type <code>yes</code> for anyone who asked not to hear from you.
+  - <strong>last_drafted:</strong> leave it empty. The workflow fills it in, so nobody gets two notes in one month.
+- <strong>Settings:</strong> this is where you make the notes sound like you. Replace each <code>[BRACKETED]</code> value: your writing style, a check-in you wrote yourself, your name, brokerage and office address. Anything you leave in brackets is skipped, and a friendly default is used.</p>
+<h2>2. Copy the workflow into n8n</h2>
+<ol>
+<li>Click <strong>Copy the workflow</strong> at the top of this page.</li>
+<li>In n8n, click <strong>Create Workflow</strong>, click the empty canvas, and press <strong>Ctrl+V</strong> (<strong>Cmd+V</strong> on a Mac).</li>
+<li>If n8n asks <strong>"Pasting this from an AI tool?"</strong>, click <strong>Skip</strong>. The steps then appear.</li>
+</ol>
+<p>You'll see this:</p>
+<p><img alt="The workflow in n8n after pasting" class="wide" src="img/guide-canvas.png" /></p>
+<p>If pasting doesn't work, click <strong>Download the blueprint</strong> instead, then in n8n use <strong>⋯ › Import from File</strong>.</p>
+<h2>3. Connect your accounts</h2>
+<p>Double-click each step that needs an account, and connect it under <strong>Credential</strong>.</p>
+<p><strong>The three Google Sheets steps</strong> (<em>Read your settings</em>, <em>Read past clients</em>, <em>Mark as drafted</em>): click <strong>Sign in with Google</strong>. On n8n Cloud that's one button, with no extra setup. If your Google account is already connected, just pick it from the list. Then under <strong>Document</strong> pick your copy of the sheet. The tab is already set.</p>
+<p><img alt="A Google Sheets step: credential, document and tab" class="step" src="img/guide-sheets-step.png" /></p>
+<p><strong>Save as Gmail draft:</strong> sign in with the Gmail you use with clients. It's set to <strong>Draft › Create</strong>, so it can't send. Under every note it adds your signature with your office address and a line inviting the client to opt out.</p>
+<p><img alt="The Gmail step: credential, set to create a draft" class="step" src="img/guide-gmail-step.png" /></p>
+<p><strong>Claude</strong> (the small circle under <em>Claude writes the check-in</em>): open the <strong>Credential</strong> list, choose <strong>Create new credential</strong>, paste the API key you copied from the Console, then click <strong>Save</strong>. If the model in the list isn't available, pick the newest <strong>Claude Haiku</strong>.</p>
+<p><img alt="The Claude step: credential and model" class="step" src="img/guide-claude-step.png" /></p>
+<p>Finally, open the workflow's <strong>⋯ › Settings</strong> and check the <strong>Timezone</strong> is yours. The schedule uses it.</p>
+<h2>4. Test it</h2>
+<ol>
+<li>Click <strong>Execute</strong> (on some versions <strong>Execute workflow</strong>) at the bottom of the canvas. Every step should turn green:</li>
+</ol>
+<p><img alt="A finished test run: every step green" class="wide" src="img/guide-done.png" /></p>
+<ol>
+<li>Open <strong>Gmail › Drafts</strong>. There's one new draft to <code>you@example.com</code> for the sample client. Nothing appears in <strong>Sent</strong>.</li>
+<li>In your sheet, the sample row now has today's date in <strong>last_drafted</strong>. Click <strong>Execute</strong> again: no new draft, because that client was already drafted this month.</li>
+<li>Delete the sample row and the test draft, add your real clients, then switch the workflow to <strong>Active</strong> (or <strong>Publish</strong>, depending on your n8n version). It runs by itself on the 1st of each month.</li>
+</ol>
+<h2>If something goes wrong</h2>
+<ul>
+<li><strong>Nothing happens on the 1st:</strong> the workflow isn't Active or Published. Also check the timezone.</li>
+<li><strong>A step shows a red warning:</strong> open it and choose your credential, and on Sheets steps your document.</li>
+<li><strong>No draft, and "Pick clients due this month" shows nothing:</strong> nobody matched. Check that the client's <code>closing_date</code> is this month and at least a year ago, the <code>email</code> has an address, <code>opt_out</code> is empty, and <code>last_drafted</code> isn't already this month (clear it to re-draft).</li>
+<li><strong>A date isn't recognised:</strong> type it as <code>2021-06-15</code>. A day-first date like <code>05/06/2021</code> can be misread as May 6, so stick to year-month-day.</li>
+<li><strong>"Sheet with name ... not found":</strong> the tabs must be named exactly <code>Past clients</code> and <code>Settings</code>, as in the copied sheet.</li>
+<li><strong>Claude step error about the format:</strong> it tries up to 3 times by itself. If it still fails, check your API key has credit.</li>
+<li><strong>More than 25 clients due:</strong> each run drafts up to 25. Run it again by hand for the rest; anyone already drafted is skipped.</li>
+</ul>
+<h2>Compliance</h2>
+<ul>
+<li><strong>Drafts only.</strong> There's no send step. Every note waits in Drafts until you read it and click Send.</li>
+<li><strong>Email rules (CAN-SPAM):</strong> the FTC's rules cover commercial email, whose main purpose is to advertise or promote. Relationship messages are mostly exempt, but the FTC reads those categories narrowly. The safest habit: keep these notes personal with no listing pitch, include your business postal address (the <code>office_address</code> setting), honour every opt-out within 10 business days by typing <code>yes</code> in <code>opt_out</code>, and never use a misleading subject line. You're responsible for anything sent from your account, even if a tool drafted it.</li>
+<li><strong>Fair housing:</strong> the AI is told never to comment on who a neighborhood or home suits or on any protected characteristic. You still read every draft before sending it.</li>
+<li><strong>Privacy:</strong> the sheet stays in your own Google account. Claude only receives a first name, the number of years, your personal note, your market note and your writing settings: never the client's email, address or phone. Anthropic says it doesn't train on data from its commercial products by default, and Google says Workspace content isn't used for AI training outside your domain without permission. Only add clients you have permission to contact.</li>
+<li><em>General education, not legal advice. Check with your broker or a qualified attorney for the rules in your state.</em></li>
+</ul>
+
+      <p class="note"><strong>General education, not legal advice.</strong> Rules on texting, calling, data and fair housing vary by state and change over time. Check with your broker or a qualified attorney before you put any automation in front of real clients.</p>
+    </article>
+  </main>
+
+  <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation">YouTube</a>.</p><p><strong>Disclosure:</strong> some tool links are affiliate links. If you sign up through them I may earn a commission at no extra cost to you. I only link tools the templates actually use.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>No analytics, no cookies, no sign-up forms. <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
+  <script>
+  // "Copy the workflow": puts the n8n JSON on the clipboard so it can be pasted onto the n8n canvas.
+  // No tracking: it only reads the file next to this page.
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var status = document.querySelector('.copy-status');
+      var file = btn.getAttribute('data-copy');
+      var done = function () { status.textContent = 'Copied. Open a new workflow in n8n, click the empty canvas and press Ctrl+V (Cmd+V on a Mac). If n8n asks "Pasting this from an AI tool?", click Skip.'; };
+      var fail = function () { status.textContent = 'Your browser blocked copying. Use "Download the blueprint" below, then in n8n: ⋯ › Import from File.'; };
+      try {
+        var blob = fetch(file).then(function (r) { return r.text(); }).then(function (t) { return new Blob([t], {type: 'text/plain'}); });
+        navigator.clipboard.write([new ClipboardItem({'text/plain': blob})]).then(done, function () {
+          fetch(file).then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(done, fail);
+        });
+      } catch (e) { fail(); }
+    });
+  });
+  </script>
+</body>
+</html>

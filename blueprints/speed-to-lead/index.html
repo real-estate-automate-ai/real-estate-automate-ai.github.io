@@ -16,7 +16,8 @@
       <h1>AI Speed-to-Lead</h1>
       <p class="lede">New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.</p>
 
-      <a class="button" href="speed-to-lead.make.json" download>Download the blueprint (.json)</a>
+      
+      <a class="button secondary" href="speed-to-lead.make.json" download>Download the blueprint (.json)</a>
       <a class="button secondary" href="https://youtu.be/zJvgfFbro0Q">Watch the walkthrough</a>
 
       <div class="note"><strong>Compliance built in:</strong> Email only: it never texts or calls anyone automatically (TCPA), and the AI is instructed never to comment on who a neighborhood suits or on protected characteristics (Fair Housing Act).</div>
@@ -121,5 +122,23 @@
   </main>
 
   <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation">YouTube</a>.</p><p><strong>Disclosure:</strong> some tool links are affiliate links. If you sign up through them I may earn a commission at no extra cost to you. I only link tools the templates actually use.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>No analytics, no cookies, no sign-up forms. <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
+  <script>
+  // "Copy the workflow": puts the n8n JSON on the clipboard so it can be pasted onto the n8n canvas.
+  // No tracking: it only reads the file next to this page.
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var status = document.querySelector('.copy-status');
+      var file = btn.getAttribute('data-copy');
+      var done = function () { status.textContent = 'Copied. Open a new workflow in n8n, click the empty canvas and press Ctrl+V (Cmd+V on a Mac). If n8n asks "Pasting this from an AI tool?", click Skip.'; };
+      var fail = function () { status.textContent = 'Your browser blocked copying. Use "Download the blueprint" below, then in n8n: ⋯ › Import from File.'; };
+      try {
+        var blob = fetch(file).then(function (r) { return r.text(); }).then(function (t) { return new Blob([t], {type: 'text/plain'}); });
+        navigator.clipboard.write([new ClipboardItem({'text/plain': blob})]).then(done, function () {
+          fetch(file).then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(done, fail);
+        });
+      } catch (e) { fail(); }
+    });
+  });
+  </script>
 </body>
 </html>

@@ -102,3 +102,9 @@ ul.tools li a { display: inline-block; border: 1px solid var(--border); border-r
 
 footer.site { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--dim); font-size: 14px; }
 footer.site p { margin: 6px 0; }
+
+.quickstart { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 4px; }
+.quickstart .button { cursor: pointer; font: inherit; font-weight: 700; }
+.copy-status { flex-basis: 100%; margin: 4px 0 0; color: var(--emerald, #10B981); min-height: 1.2em; }
+article img.step { display: block; max-width: min(100%, 460px); margin: 12px 0 20px; }
+article img.wide { display: block; margin: 12px 0 20px; }

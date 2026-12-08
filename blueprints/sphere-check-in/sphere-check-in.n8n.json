@@ -1,0 +1,445 @@
+{
+  "name": "Sphere Check-In Drafts",
+  "nodes": [
+    {
+      "id": "e935e1a7-25c3-57e1-8dbb-cbe74595aa0f",
+      "name": "Every month on the 1st",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1,
+              "triggerAtDayOfMonth": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "db108f05-096a-5362-a32f-1f340da8126c",
+      "name": "Read your settings",
+      "notes": "Reads the Settings tab: one row per setting (setting | value). Fill your values in the sheet, not here.",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Your past clients spreadsheet (pick it)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Settings"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "86f9ac64-9314-5a11-8fb6-afa074bbf9f2",
+      "name": "Read past clients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Your past clients spreadsheet (pick it)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Past clients"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "34a21a4d-c951-5b1c-a428-08ebb717baf0",
+      "name": "Pick clients due this month",
+      "notes": "Why Code: reads dates typed in several formats, turns the Settings rows into one set of settings with defaults, and picks at most 25 clients per run.",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Picks the past clients to write to this month, and reads your settings.\n// A client is picked when:\n//  - their home anniversary (closing_date) is this month, at least 1 year ago\n//  - they have an email address\n//  - opt_out is not \"yes\"\n//  - they were not drafted already this month (last_drafted)\n// At most 25 per run, so a big list can't flood your drafts folder.\nconst MAX_DRAFTS = 25;\n\n// Your settings come from the Settings tab: one row per setting (columns: setting, value).\n// Anything left as a [PLACEHOLDER] or empty uses the default below.\nconst DEFAULTS = {\n  market_note: '',\n  writing_style: 'warm and friendly, plain words, short sentences, first names',\n  example_note: '',\n  your_name: '',\n  brokerage: '',\n  office_address: '',\n};\nconst settings = { ...DEFAULTS };\nfor (const item of $('Read your settings').all()) {\n  const key = String(item.json.setting || '').trim().toLowerCase();\n  const value = String(item.json.value || '').trim();\n  const isPlaceholder = value.startsWith('[') && value.endsWith(']');\n  if (key in settings && value && !isPlaceholder) settings[key] = value;\n}\nconst signature = [settings.your_name, [settings.brokerage, settings.office_address].filter(Boolean).join(' | ')]\n  .filter(Boolean).join('\\n');\nconst signatureBlock = signature ? '\\n\\n' + signature : ''; // nothing (no blank lines) if you haven't filled it in\n\nconst today = $now; // uses the workflow's timezone\n\n// Reads dates typed as 2021-06-15 or 6/15/2021, or a Google Sheets date number.\nfunction readDate(value) {\n  if (value === undefined || value === null || value === '') return null;\n  if (typeof value === 'number') {\n    return DateTime.fromMillis(Math.round((value - 25569) * 86400000), { zone: 'utc' });\n  }\n  const text = String(value).trim();\n  let date = DateTime.fromISO(text);\n  for (const format of ['M/d/yyyy', 'M/d/yy', 'MMMM d, yyyy', 'MMM d, yyyy']) {\n    if (date.isValid) break;\n    date = DateTime.fromFormat(text, format);\n  }\n  return date.isValid ? date : null;\n}\n\nconst picked = [];\nfor (const [index, item] of $input.all().entries()) {\n  const row = item.json;\n  const email = String(row.email || '').trim();\n  const optOut = String(row.opt_out || '').trim().toLowerCase();\n  const closed = readDate(row.closing_date);\n  const lastDrafted = readDate(row.last_drafted);\n\n  if (!email.includes('@')) continue;                           // no email: skip\n  if (['yes', 'y', 'true', 'x'].includes(optOut)) continue;     // opted out: skip\n  if (!closed || closed.month !== today.month) continue;        // anniversary not this month\n  const years = today.year - closed.year;\n  if (years < 1) continue;                                      // bought this year: no anniversary yet\n  if (lastDrafted && lastDrafted.year === today.year && lastDrafted.month === today.month) continue; // already drafted\n\n  picked.push({\n    json: {\n      row_number: row.row_number,\n      first_name: String(row.first_name || '').trim(),\n      email,\n      years,\n      personal_note: String(row.personal_note || '').trim(),\n      market_note: settings.market_note,\n      writing_style: settings.writing_style,\n      example_note: settings.example_note,\n      signature_block: signatureBlock,\n    },\n    pairedItem: { item: index },\n  });\n  if (picked.length >= MAX_DRAFTS) break;\n}\nreturn picked;\n"
+      }
+    },
+    {
+      "id": "4c9490e5-6466-5f20-ab7f-4f0b2f203b0d",
+      "name": "Claude writes the check-in",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write this month's check-in.\n\nFirst name: {{ $json.first_name }}\nHome anniversary: {{ $json.years }} year(s) since they got the keys\nPersonal note from me: {{ $json.personal_note || 'none' }}\nMy market note for this month: {{ $json.market_note || 'none' }}\n\nHow I write: {{ $json.writing_style }}\nA check-in I've written before (match its tone, not its details): {{ $json.example_note || 'none' }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You write short, personal check-in emails from a real estate agent to their past clients, on the anniversary of the day they got their keys. The agent reads and edits every draft before anything is sent.\n\nWrite the way the agent describes under \"How I write\". If they included a check-in they wrote before, match its tone and length, never its details.\n\nRules:\n- body: 3 to 5 sentences of plain text. Start with \"Hi\" and the first name (or just \"Hi,\" if there is none). No emojis, no links, no sign-off or signature (it is added after your text).\n- Mention the home anniversary naturally, for example \"3 years since you got the keys\".\n- If there is a personal note, refer to it once, naturally. If it says none, don't invent personal details.\n- If there is a market note, you may mention it in one sentence, in your own words, saying only what it says. If it says none, say nothing about the market.\n- Never mention prices, home values, interest rates or predictions, and never promise anything.\n- Never comment on who a neighborhood or home suits, or on race, color, religion, sex, disability, familial status or national origin.\n- No sales pitch. At most one soft offer to help, like \"if you ever have a question about the house, I'm here\".\n- subject: under 8 words, friendly, not salesy, nothing misleading.\n- Return only the subject and the body, in the format requested. No extra text."
+            }
+          ]
+        },
+        "batching": {}
+      }
+    },
+    {
+      "id": "4470fc73-48a3-55d3-be32-3ce1ce7dbde1",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        820,
+        220
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-haiku-5-5",
+          "cachedResultName": "Claude Haiku 5.5"
+        },
+        "options": {
+          "maxTokensToSample": 1024,
+          "temperature": 0.7,
+          "thinkingMode": "disabled"
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "id": "c93bbed8-ab2a-5b21-bad0-25b4d77a3a59",
+      "name": "Subject and body",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1000,
+        220
+      ],
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"subject\": \"Three years in the house\",\n  \"body\": \"Hi Dana, ...\"\n}"
+      }
+    },
+    {
+      "id": "4a238144-f58f-5370-8cff-1968a5147fc1",
+      "name": "Save as Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        0
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.output.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output.body }}{{ $('Pick clients due this month').item.json.signature_block }}\n\nP.S. If you'd rather not get these notes, just reply and let me know.",
+        "options": {
+          "sendTo": "={{ $('Pick clients due this month').item.json.email }}"
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "66b484d0-d03d-5e4a-b21d-31d7924ee14c",
+      "name": "Mark as drafted",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1400,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Your past clients spreadsheet (pick it)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Past clients"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick clients due this month').item.json.row_number }}",
+            "last_drafted": "={{ $now.toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "closing_date",
+              "displayName": "closing_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "property_address",
+              "displayName": "property_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "personal_note",
+              "displayName": "personal_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "opt_out",
+              "displayName": "opt_out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_drafted",
+              "displayName": "last_drafted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every month on the 1st": {
+      "main": [
+        [
+          {
+            "node": "Read your settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read past clients": {
+      "main": [
+        [
+          {
+            "node": "Pick clients due this month",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick clients due this month": {
+      "main": [
+        [
+          {
+            "node": "Claude writes the check-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude writes the check-in": {
+      "main": [
+        [
+          {
+            "node": "Save as Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save as Gmail draft": {
+      "main": [
+        [
+          {
+            "node": "Mark as drafted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Claude writes the check-in",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subject and body": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Claude writes the check-in",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read your settings": {
+      "main": [
+        [
+          {
+            "node": "Read past clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
