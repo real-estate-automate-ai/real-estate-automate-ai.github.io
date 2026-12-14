@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sphere Check-In Drafts: free n8n template for real estate agents</title>
   <meta name="description" content="Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.">
+  <link rel="canonical" href="https://real-estate-automate-ai.github.io/blueprints/sphere-check-in/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Real Estate Automation">
+  <meta property="og:title" content="Sphere Check-In Drafts: free n8n template for real estate agents">
+  <meta property="og:description" content="Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.">
+  <meta property="og:url" content="https://real-estate-automate-ai.github.io/blueprints/sphere-check-in/">
+  <meta property="og:image" content="https://real-estate-automate-ai.github.io/blueprints/sphere-check-in/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sphere Check-In Drafts: free n8n template for real estate agents">
+  <meta name="twitter:description" content="Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.">
+  <meta name="twitter:image" content="https://real-estate-automate-ai.github.io/blueprints/sphere-check-in/og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Sphere Check-In Drafts", "description": "Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.", "thumbnailUrl": ["https://i.ytimg.com/vi/Xr89kY6ng5g/hqdefault.jpg"], "embedUrl": "https://www.youtube-nocookie.com/embed/Xr89kY6ng5g", "contentUrl": "https://www.youtube.com/watch?v=Xr89kY6ng5g", "publisher": {"@type": "Organization", "name": "Real Estate Automation"}}</script>
   <link rel="stylesheet" href="../../style.css">
+  <script data-goatcounter="https://allautomationtips.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header class="site"><div class="wrap"><a class="brand" href="../../">Real Estate <span>Automation</span></a></div></header>
@@ -16,30 +32,36 @@
       <h1>Sphere Check-In Drafts</h1>
       <p class="lede">Once a month, Claude writes a personal check-in for each past client whose home anniversary is this month (with an optional market note you write) and saves it in Gmail as a draft for you to approve.</p>
 
-      <div class="quickstart"><a class="button" href="https://docs.google.com/spreadsheets/d/14zqzbiDOuBFvuAzZJtcWkUxi6PGu3bxw-SSYlGOgLtw/copy" rel="noopener">Copy the Google Sheet</a><button class="button" type="button" data-copy="sphere-check-in.n8n.json">Copy the workflow</button><p class="copy-status" role="status" aria-live="polite"></p></div>
-      <a class="button secondary" href="sphere-check-in.n8n.json" download>Download the blueprint (.json)</a>
-      <a class="button secondary" href="https://youtu.be/Xr89kY6ng5g">Watch the walkthrough</a>
+      <div class="quickstart"><a class="button" href="https://docs.google.com/spreadsheets/d/14zqzbiDOuBFvuAzZJtcWkUxi6PGu3bxw-SSYlGOgLtw/copy" rel="noopener" data-goatcounter-click="copy-sheet-sphere-check-in">Copy the Google Sheet</a><button class="button" type="button" data-copy="sphere-check-in.n8n.json" data-goatcounter-click="copy-workflow-sphere-check-in">Copy the workflow</button><p class="copy-status" role="status" aria-live="polite"></p></div>
+      <a class="button secondary" href="sphere-check-in.n8n.json" download data-goatcounter-click="download-sphere-check-in">Download the blueprint (.json)</a>
+
+      <section class="toolcard" aria-labelledby="tools-heading"><h2 id="tools-heading">Tools this template uses</h2><ul class="tools"><li class="tool"><div class="tool-name"><a href="https://n8n.io" rel="noopener" data-goatcounter-click="tool-n8n_cloud-sphere-check-in">n8n</a></div><p class="tool-role">Runs the monthly schedule, reads your client sheet and saves each check-in as a Gmail draft.</p></li></ul></section>
+
+      <section class="video" id="walkthrough"><h2>Watch the walkthrough</h2><div class="yt-facade" data-yt="Xr89kY6ng5g"><img class="yt-poster" src="og.png" alt="" width="1200" height="630"><button type="button" class="yt-play" data-goatcounter-click="watch-sphere-check-in">&#9654; Play the walkthrough</button><p class="yt-note">Plays from YouTube (youtube-nocookie.com) when you press play.</p></div><p><a class="button secondary" href="https://youtu.be/Xr89kY6ng5g" data-goatcounter-click="watch-sphere-check-in">Open on YouTube</a></p></section>
 
       <div class="note"><strong>Compliance built in:</strong> Drafts only: nothing is sent automatically. Clients marked opt_out are skipped, each client gets at most one draft a month, and the AI is instructed never to comment on who a neighborhood suits or on protected characteristics (Fair Housing Act).</div>
 
-      <h2>Tools used</h2>
-      <ul class="tools"><li><a href="https://n8n.io" rel="noopener">n8n</a></li></ul>
-
       <h2>Before you start</h2>
-<p>You need three things. Setup takes about 15 minutes.
-- <strong>n8n:</strong> we recommend <strong>n8n Cloud</strong> (it has a free trial). Connecting Google there is one "Sign in with Google" button. If you run n8n yourself, it works the same, but connecting Google takes extra setup.
-- <strong>A Claude API key</strong> from <a href="https://console.anthropic.com">console.anthropic.com</a>: sign in, add a few dollars of credit under <strong>Billing</strong>, then open <strong>API keys</strong> and click <strong>Create key</strong>. Give it a name, and copy the key for step 3.
-- <strong>The Gmail account you use with clients.</strong></p>
+<p>You need three things. Setup takes about 15 minutes.</p>
+<ul>
+<li><strong>n8n:</strong> we recommend <strong>n8n Cloud</strong> (it has a free trial). Connecting Google there is one "Sign in with Google" button. If you run n8n yourself, it works the same, but connecting Google takes extra setup.</li>
+<li><strong>A Claude API key</strong> from <a href="https://console.anthropic.com">console.anthropic.com</a>: sign in, add a few dollars of credit under <strong>Billing</strong>, then open <strong>API keys</strong> and click <strong>Create key</strong>. Give it a name, and copy the key for step 3.</li>
+<li><strong>The Gmail account you use with clients.</strong></li>
+</ul>
 <p>What it does: on the 1st of every month at 8:00, it finds past clients whose home anniversary is this month. Claude writes each one a short personal note, and the workflow saves it in Gmail as a <strong>draft</strong>. It never sends anything: you read each draft, edit it if you like, and click Send.</p>
 <h2>1. Copy the Google Sheet</h2>
 <p>Click <strong>Copy the Google Sheet</strong> at the top of this page, then <strong>Make a copy</strong>. Use the same Google account you'll connect to n8n.</p>
-<p>Your copy has two tabs:
-- <strong>Past clients:</strong> one row per client. It starts with a sample row ("Sam Sample") whose date is always this month, so your first test makes one draft. Delete that row once you add real clients.
-  - <strong>closing_date:</strong> the day they got the keys, like <code>2021-06-15</code>. Its month decides when their note is written.
-  - <strong>personal_note:</strong> optional. One short line, like "loved the back garden". Leave out health, family, religion or anything sensitive.
-  - <strong>opt_out:</strong> type <code>yes</code> for anyone who asked not to hear from you.
-  - <strong>last_drafted:</strong> leave it empty. The workflow fills it in, so nobody gets two notes in one month.
-- <strong>Settings:</strong> this is where you make the notes sound like you. Replace each <code>[BRACKETED]</code> value: your writing style, a check-in you wrote yourself, your name, brokerage and office address. Anything you leave in brackets is skipped, and a friendly default is used.</p>
+<p>Your copy has two tabs:</p>
+<ul>
+<li><strong>Past clients:</strong> one row per client. It starts with a sample row ("Sam Sample") whose date is always this month, so your first test makes one draft. Delete that row once you add real clients.<ul>
+<li><strong>closing_date:</strong> the day they got the keys, like <code>2021-06-15</code>. Its month decides when their note is written.</li>
+<li><strong>personal_note:</strong> optional. One short line, like "loved the back garden". Leave out health, family, religion or anything sensitive.</li>
+<li><strong>opt_out:</strong> type <code>yes</code> for anyone who asked not to hear from you.</li>
+<li><strong>last_drafted:</strong> leave it empty. The workflow fills it in, so nobody gets two notes in one month.</li>
+</ul>
+</li>
+<li><strong>Settings:</strong> this is where you make the notes sound like you. Replace each <code>[BRACKETED]</code> value: your writing style, a check-in you wrote yourself, your name, brokerage and office address. Anything you leave in brackets is skipped, and a friendly default is used.</li>
+</ul>
 <h2>2. Copy the workflow into n8n</h2>
 <ol>
 <li>Click <strong>Copy the workflow</strong> at the top of this page.</li>
@@ -60,11 +82,13 @@
 <p>Finally, open the workflow's <strong>⋯ › Settings</strong> and check the <strong>Timezone</strong> is yours. The schedule uses it.</p>
 <h2>4. Test it</h2>
 <ol>
-<li>Click <strong>Execute</strong> (on some versions <strong>Execute workflow</strong>) at the bottom of the canvas. Every step should turn green:</li>
-</ol>
+<li>
+<p>Click <strong>Execute</strong> (on some versions <strong>Execute workflow</strong>) at the bottom of the canvas. Every step should turn green:</p>
 <p><img alt="A finished test run: every step green" class="wide" src="img/guide-done.png" /></p>
-<ol>
-<li>Open <strong>Gmail › Drafts</strong>. There's one new draft to <code>you@example.com</code> for the sample client. Nothing appears in <strong>Sent</strong>.</li>
+</li>
+<li>
+<p>Open <strong>Gmail › Drafts</strong>. There's one new draft to <code>you@example.com</code> for the sample client. Nothing appears in <strong>Sent</strong>.</p>
+</li>
 <li>In your sheet, the sample row now has today's date in <strong>last_drafted</strong>. Click <strong>Execute</strong> again: no new draft, because that client was already drafted this month.</li>
 <li>Delete the sample row and the test draft, add your real clients, then switch the workflow to <strong>Active</strong> (or <strong>Publish</strong>, depending on your n8n version). It runs by itself on the 1st of each month.</li>
 </ol>
@@ -88,13 +112,15 @@
 </ul>
 
       <p class="note"><strong>General education, not legal advice.</strong> Rules on texting, calling, data and fair housing vary by state and change over time. Check with your broker or a qualified attorney before you put any automation in front of real clients.</p>
+
+      <nav class="next-up" aria-label="More templates"><a class="next-link" href="../speed-to-lead/" data-goatcounter-click="next-sphere-check-in">Next template: AI Speed-to-Lead →</a><a class="button" href="https://www.youtube.com/@RealEstateAutomationStation?sub_confirmation=1" data-goatcounter-click="subscribe-sphere-check-in">Subscribe on YouTube</a></nav>
     </article>
   </main>
 
-  <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation">YouTube</a>.</p><p><strong>Disclosure:</strong> some tool links are affiliate links. If you sign up through them I may earn a commission at no extra cost to you. I only link tools the templates actually use.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>No analytics, no cookies, no sign-up forms. <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
+  <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation" data-goatcounter-click="youtube-channel">YouTube</a>. New templates every week: <a href="https://www.youtube.com/@RealEstateAutomationStation?sub_confirmation=1" data-goatcounter-click="subscribe">subscribe</a>.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>Cookie-free, anonymous page counts (GoatCounter). <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
   <script>
   // "Copy the workflow": puts the n8n JSON on the clipboard so it can be pasted onto the n8n canvas.
-  // No tracking: it only reads the file next to this page.
+  // It only reads the file next to this page.
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var status = document.querySelector('.copy-status');
@@ -107,6 +133,20 @@
           fetch(file).then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(done, fail);
         });
       } catch (e) { fail(); }
+    });
+  });
+
+  // Click-to-load walkthrough: the YouTube player is created only when the viewer presses play.
+  document.querySelectorAll('.yt-facade').forEach(function (box) {
+    var play = box.querySelector('.yt-play');
+    if (!play) { return; }
+    play.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      frame.title = 'Walkthrough video';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
     });
   });
   </script>

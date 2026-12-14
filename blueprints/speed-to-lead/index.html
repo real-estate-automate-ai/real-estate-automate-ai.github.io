@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Speed-to-Lead: free Make template for real estate agents</title>
   <meta name="description" content="New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.">
+  <link rel="canonical" href="https://real-estate-automate-ai.github.io/blueprints/speed-to-lead/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Real Estate Automation">
+  <meta property="og:title" content="AI Speed-to-Lead: free Make template for real estate agents">
+  <meta property="og:description" content="New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.">
+  <meta property="og:url" content="https://real-estate-automate-ai.github.io/blueprints/speed-to-lead/">
+  <meta property="og:image" content="https://real-estate-automate-ai.github.io/blueprints/speed-to-lead/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Speed-to-Lead: free Make template for real estate agents">
+  <meta name="twitter:description" content="New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.">
+  <meta name="twitter:image" content="https://real-estate-automate-ai.github.io/blueprints/speed-to-lead/og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "AI Speed-to-Lead", "description": "New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.", "thumbnailUrl": ["https://i.ytimg.com/vi/zJvgfFbro0Q/hqdefault.jpg"], "embedUrl": "https://www.youtube-nocookie.com/embed/zJvgfFbro0Q", "contentUrl": "https://www.youtube.com/watch?v=zJvgfFbro0Q", "publisher": {"@type": "Organization", "name": "Real Estate Automation"}}</script>
   <link rel="stylesheet" href="../../style.css">
+  <script data-goatcounter="https://allautomationtips.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header class="site"><div class="wrap"><a class="brand" href="../../">Real Estate <span>Automation</span></a></div></header>
@@ -17,32 +33,38 @@
       <p class="lede">New lead email → Claude reads it and sends a short, personal reply from your own Gmail within seconds, logs the lead in Google Sheets (swap in GoHighLevel if you use it), and emails you a call-now alert.</p>
 
       
-      <a class="button secondary" href="speed-to-lead.make.json" download>Download the blueprint (.json)</a>
-      <a class="button secondary" href="https://youtu.be/zJvgfFbro0Q">Watch the walkthrough</a>
+      <a class="button secondary" href="speed-to-lead.make.json" download data-goatcounter-click="download-speed-to-lead">Download the blueprint (.json)</a>
+
+      <section class="toolcard" aria-labelledby="tools-heading"><h2 id="tools-heading">Tools this template uses</h2><ul class="tools"><li class="tool"><div class="tool-name"><a href="https://www.make.com/en/register?pc=twowaystreet" rel="sponsored noopener" data-goatcounter-click="tool-make-speed-to-lead">Make.com</a> <span class="aff">affiliate</span></div><p class="tool-role">Runs the flow: a mailhook catches each lead email, Claude drafts a reply, and a router sends it, logs the lead and alerts you.</p><p class="tool-offer"><strong>Viewer offer:</strong> 1 month of the Core plan free, including 10,000 credits <span class="muted">(checked 2026-12-02)</span></p></li><li class="tool"><div class="tool-name"><a href="https://www.gohighlevel.com/?fp_ref=automate-ai" rel="sponsored noopener" data-goatcounter-click="tool-gohighlevel-speed-to-lead">GoHighLevel</a> <span class="aff">affiliate</span></div><p class="tool-role">Optional: store each lead as a GoHighLevel contact instead of a Google Sheets row (the guide shows the swap).</p></li></ul><p class="disclosure"><strong>Disclosure:</strong> links marked "affiliate" are affiliate links. If you sign up through one, I may earn a commission at no extra cost to you. I only link tools this template actually uses.</p></section>
+
+      <section class="video" id="walkthrough"><h2>Watch the walkthrough</h2><div class="yt-facade" data-yt="zJvgfFbro0Q"><img class="yt-poster" src="og.png" alt="" width="1200" height="630"><button type="button" class="yt-play" data-goatcounter-click="watch-speed-to-lead">&#9654; Play the walkthrough</button><p class="yt-note">Plays from YouTube (youtube-nocookie.com) when you press play.</p></div><p><a class="button secondary" href="https://youtu.be/zJvgfFbro0Q" data-goatcounter-click="watch-speed-to-lead">Open on YouTube</a></p></section>
 
       <div class="note"><strong>Compliance built in:</strong> Email only: it never texts or calls anyone automatically (TCPA), and the AI is instructed never to comment on who a neighborhood suits or on protected characteristics (Fair Housing Act).</div>
-
-      <h2>Tools used</h2>
-      <ul class="tools"><li><a href="https://www.make.com/en/register?pc=twowaystreet" rel="sponsored noopener">Make.com</a></li><li><a href="https://www.gohighlevel.com/?fp_ref=automate-ai" rel="sponsored noopener">GoHighLevel</a></li></ul>
 
       <h2>What you need</h2>
 <ul>
 <li>A <strong>Make</strong> account. The free plan works for testing; it includes up to 1,000 credits a month and 2 active scenarios.</li>
 <li>An <strong>Anthropic API key</strong> for Claude (from console.anthropic.com). One lead costs well under a tenth of a cent with Claude Haiku.</li>
 <li>The <strong>Gmail</strong> account you use with clients.</li>
-<li>A <strong>Google Sheet</strong> named anything you like, with a tab called <code>Leads</code> and this header row:
-  <code>Date | Name | Email | Phone | Source | Property | Summary | Lead?</code></li>
-<li>About 20 minutes.</li>
+<li>
+<p>A <strong>Google Sheet</strong> named anything you like, with a tab called <code>Leads</code> and this header row:
+    <code>Date | Name | Email | Phone | Source | Property | Summary | Lead?</code></p>
+</li>
+<li>
+<p>About 20 minutes.</p>
+</li>
 </ul>
 <h2>1. Import the blueprint</h2>
 <ol>
 <li>In Make, open <strong>Scenarios</strong>, then <strong>Create a new scenario</strong>.</li>
 <li>Click the <strong>⋯</strong> menu at the bottom of the editor, then <strong>Import Blueprint</strong>, and choose the <code>.json</code> file you downloaded.</li>
-<li>You'll see these modules:</li>
+<li>You'll see these modules:<ul>
 <li><strong>New lead email</strong> (a mailhook)</li>
 <li><strong>AI reads the lead</strong> (Anthropic Claude › Create a Prompt), behind a filter called <strong>Not our own email</strong></li>
 <li><strong>Parse the answer</strong> (Parse JSON)</li>
 <li>a router with three routes: <strong>Reply to lead</strong>, <strong>Log the lead</strong> and <strong>Alert you</strong>.</li>
+</ul>
+</li>
 </ol>
 <h2>2. Connect your accounts</h2>
 <ul>
@@ -52,57 +74,75 @@
 <li><strong>Google Sheets:</strong> connect your Google account, pick your sheet and the <code>Leads</code> tab.</li>
 </ul>
 <h2>3. Personalise the prompt</h2>
-<p>Open the Claude module and edit the instructions (the system prompt):
-- Replace <code>[YOUR NAME]</code> and <code>[BROKERAGE]</code>.
-- Replace the two <code>[PASTE A REPLY YOU WROTE]</code> lines with two short replies you've actually sent to leads. This is what makes it sound like you.
-- To turn off the "sent by my assistant" note, change <code>Assistant sign-off: ON</code> to <code>OFF</code>.
-- In the <strong>Alert you</strong> module (the third route), replace <code>YOUR_EMAIL@example.com</code> with the address where you want alerts.
-- In the <strong>Not our own email</strong> filter (between the mailhook and Claude), replace <code>YOUR_EMAIL@example.com</code> with your own Gmail address. This filter stops your own alerts and Gmail's "delivery failed" notices from being read as new leads.
-- Leave the prompt's <code>email:</code> and <code>lead_source:</code> lines as they are. They make Claude copy the lead's address exactly and log the lead source by name, never as an email address.</p>
+<p>Open the Claude module and edit the instructions (the system prompt):</p>
+<ul>
+<li>Replace <code>[YOUR NAME]</code> and <code>[BROKERAGE]</code>.</li>
+<li>Replace the two <code>[PASTE A REPLY YOU WROTE]</code> lines with two short replies you've actually sent to leads. This is what makes it sound like you.</li>
+<li>To turn off the "sent by my assistant" note, change <code>Assistant sign-off: ON</code> to <code>OFF</code>.</li>
+<li>In the <strong>Alert you</strong> module (the third route), replace <code>YOUR_EMAIL@example.com</code> with the address where you want alerts.</li>
+<li>In the <strong>Not our own email</strong> filter (between the mailhook and Claude), replace <code>YOUR_EMAIL@example.com</code> with your own Gmail address. This filter stops your own alerts and Gmail's "delivery failed" notices from being read as new leads.</li>
+<li>Leave the prompt's <code>email:</code> and <code>lead_source:</code> lines as they are. They make Claude copy the lead's address exactly and log the lead source by name, never as an email address.</li>
+</ul>
 <h2>4. Forward only lead emails from Gmail</h2>
 <ol>
 <li>In Gmail, open <strong>Settings › See all settings › Forwarding and POP/IMAP › Add a forwarding address</strong>, and paste the mailhook address.</li>
 <li>Gmail sends a confirmation email to the mailhook, not to your inbox. Before you add the address in step 1, right-click the mailhook in Make and choose <strong>Run this module only</strong>, so it listens without needing the other modules connected. Then click the bubble above the mailhook, open its output, copy the confirmation code under <strong>Text</strong>, paste it into Gmail and click <strong>Verify</strong>.</li>
 <li>Back in <strong>Forwarding and POP/IMAP</strong>, leave it set to <strong>Disable forwarding</strong>. The mailhook stays confirmed, and the filter below does the forwarding. "Forward a copy of incoming mail" would send <em>everything</em> to Make, including your own alerts.</li>
-<li>In <strong>Filters and Blocked Addresses</strong>, create a filter:</li>
+<li>In <strong>Filters and Blocked Addresses</strong>, create a filter:<ul>
 <li><strong>From:</strong> the sender addresses your lead notifications come from. Copy them from real lead emails.</li>
 <li>Tick <strong>Forward it to:</strong> your mailhook.</li>
 <li>Tick <strong>Never send it to Spam</strong>. Gmail doesn't forward emails it puts in Spam, so a lead marked as spam would never get a reply.</li>
+</ul>
+</li>
 <li><strong>Never put your own email address in this filter.</strong> Your alert emails would loop back into the scenario.</li>
 </ol>
 <h2>5. Test with a fake lead</h2>
 <ol>
 <li>Click <strong>Run once</strong> in Make.</li>
-<li>Send a test lead from an address your filter matches, using your own details, never a real client's. Example body:<blockquote>
+<li>
+<p>Send a test lead from an address your filter matches, using your own details, never a real client's. Example body:</p>
+<blockquote>
 <p>New inquiry: Dana Test, dana.test@yourdomain.com, 555-0142. "Is 12 Oak Lane still available? Could we see it Saturday?"</p>
 </blockquote>
 </li>
-<li>Check three things:</li>
+<li>
+<p>Check three things:</p>
+<ul>
 <li>the reply arrived</li>
 <li>a row was added to <code>Leads</code></li>
 <li>your alert email came through.</li>
+</ul>
+</li>
 <li>Send a newsletter-style email through the filter too. It should log a row marked "no - not a lead" and send no reply and no alert.</li>
 <li>When everything works, switch the scenario <strong>ON</strong>. The mailhook is an instant trigger, so it runs as each lead arrives.</li>
 </ol>
 <h2>Common errors</h2>
 <ul>
-<li><strong>Parse JSON says "Missing value of required parameter 'json'" or "Source is not valid JSON"</strong>:</li>
+<li><strong>Parse JSON says "Missing value of required parameter 'json'" or "Source is not valid JSON"</strong>:<ul>
 <li>Parse JSON's <strong>JSON string</strong> must be mapped to Claude's answer: <code>2. jsonResponse</code>. If your Make version names it differently, open the Claude module's output after a test run and pick the field that holds Claude's text.</li>
 <li>Also make sure the prompt still says "Return ONLY a JSON object".</li>
+</ul>
+</li>
 <li><strong>Claude says "Invalid collection in parameter 'content'"</strong>: open <strong>Messages › Message 1</strong> and set <strong>Input Type</strong> to <strong>Single string</strong>, then re-map Subject, Sender: Email address and Text from the mailhook.</li>
-<li><strong>A module shows as unknown or "module not found" after import:</strong> Make updates its apps over time. Delete that module, add the current version of the same app (for example <strong>Gmail › Send an email</strong>), and map the same fields:</li>
+<li><strong>A module shows as unknown or "module not found" after import:</strong> Make updates its apps over time. Delete that module, add the current version of the same app (for example <strong>Gmail › Send an email</strong>), and map the same fields:<ul>
 <li><strong>Reply to lead:</strong> To <code>3. email</code>, Subject <code>3. reply_subject</code>, Content <code>3. reply_body</code>, Body type HTML. Filter "Real lead with an email": <code>3. is_lead</code> Equal to <code>true</code> AND <code>3. email</code> Exists.</li>
 <li><strong>Alert you:</strong> To your address, Subject <code>New Lead: 3. first_name 3. last_name - 3. property</code>, and one line each for phone, email, source, property, summary and note, each ending in <code>&lt;br&gt;</code>. Filter "Only real leads": <code>3. is_lead</code> Equal to <code>true</code>.</li>
 <li>Type nothing extra next to a mapped field (a stray <code>3.</code> typed before a pill shows up in your emails).</li>
-<li><strong>Nothing happens when a lead arrives:</strong></li>
+</ul>
+</li>
+<li><strong>Nothing happens when a lead arrives:</strong><ul>
 <li>Check the Gmail filter's sender address and that forwarding was confirmed.</li>
 <li>Check that the scenario is switched <strong>ON</strong>.</li>
 <li>Look in Gmail's <strong>Spam</strong>. A lead in Spam isn't forwarded: click <strong>Report not spam</strong>, and tick <strong>Never send it to Spam</strong> in your filter.</li>
-<li><strong>Many repeated rows, replies or "Address not found" emails (a forwarding loop):</strong></li>
+</ul>
+</li>
+<li><strong>Many repeated rows, replies or "Address not found" emails (a forwarding loop):</strong><ul>
 <li>Switch the scenario <strong>OFF</strong> straight away.</li>
 <li>In Make, open the mailhook's queue (<strong>Webhooks</strong> in the left menu) and delete the queued emails, or they'll run when you switch it back on.</li>
 <li>In Gmail, set <strong>Forwarding and POP/IMAP</strong> to <strong>Disable forwarding</strong>; only your filter should forward.</li>
 <li>Check the <strong>Not our own email</strong> filter has your own address in it.</li>
+</ul>
+</li>
 <li><strong>A reply went to the wrong or a shortened address:</strong> check the prompt still has its <code>email:</code> line ("copy the lead's email address exactly..."), and compare the address in the mailhook's <strong>Text</strong> with module 3's <code>email</code> in <strong>History</strong>.</li>
 <li><strong>No reply sent but the alert arrived:</strong> the lead email had no email address Claude could find. Some portals hide the lead's address, so reply through the portal or call.</li>
 </ul>
@@ -118,13 +158,15 @@
 <p>This swap isn't part of the tested blueprint, so send a test lead first and check the contact appears in GoHighLevel. It creates a contact, not a pipeline opportunity; add that as a separate step if you want one.</p>
 
       <p class="note"><strong>General education, not legal advice.</strong> Rules on texting, calling, data and fair housing vary by state and change over time. Check with your broker or a qualified attorney before you put any automation in front of real clients.</p>
+
+      <nav class="next-up" aria-label="More templates"><a class="next-link" href="../sphere-check-in/" data-goatcounter-click="next-speed-to-lead">Next template: Sphere Check-In Drafts →</a><a class="button" href="https://www.youtube.com/@RealEstateAutomationStation?sub_confirmation=1" data-goatcounter-click="subscribe-speed-to-lead">Subscribe on YouTube</a></nav>
     </article>
   </main>
 
-  <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation">YouTube</a>.</p><p><strong>Disclosure:</strong> some tool links are affiliate links. If you sign up through them I may earn a commission at no extra cost to you. I only link tools the templates actually use.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>No analytics, no cookies, no sign-up forms. <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
+  <footer class="site"><div class="wrap"><p>Video walkthroughs on <a href="https://www.youtube.com/@RealEstateAutomationStation" data-goatcounter-click="youtube-channel">YouTube</a>. New templates every week: <a href="https://www.youtube.com/@RealEstateAutomationStation?sub_confirmation=1" data-goatcounter-click="subscribe">subscribe</a>.</p><p>Built by an automation builder, not a licensed real estate agent, broker or attorney. Templates are general education, not legal advice.</p><p>Cookie-free, anonymous page counts (GoatCounter). <a href="https://real-estate-automate-ai.github.io/privacy/">Privacy policy</a>.</p></div></footer>
   <script>
   // "Copy the workflow": puts the n8n JSON on the clipboard so it can be pasted onto the n8n canvas.
-  // No tracking: it only reads the file next to this page.
+  // It only reads the file next to this page.
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var status = document.querySelector('.copy-status');
@@ -137,6 +179,20 @@
           fetch(file).then(function (r) { return r.text(); }).then(function (t) { return navigator.clipboard.writeText(t); }).then(done, fail);
         });
       } catch (e) { fail(); }
+    });
+  });
+
+  // Click-to-load walkthrough: the YouTube player is created only when the viewer presses play.
+  document.querySelectorAll('.yt-facade').forEach(function (box) {
+    var play = box.querySelector('.yt-play');
+    if (!play) { return; }
+    play.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      frame.title = 'Walkthrough video';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
     });
   });
   </script>
